@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <title>для тебя 💗</title>
+    <style>
+        /* ============================
+           НЕЖНО-РОЗОВЫЙ МИНИМАЛИЗМ
+           Теплые розовые оттенки
+        ============================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Segoe UI', sans-serif;
+            background: #fff1f0;  /* нежно-розовый */
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            transition: background 0.4s ease;
+        }
+
+        .container {
+            max-width: 480px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* ЭКРАН ПРИВЕТСТВИЯ */
+        .welcome-screen {
+            background: #fff9fa;
+            border-radius: 36px;
+            padding: 48px 28px;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(255, 188, 193, 0.15);
+            border: 1px solid #ffe0e3;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .welcome-emoji {
+            font-size: 64px;
+            margin-bottom: 24px;
+            opacity: 0.9;
+            animation: breathe 3s infinite ease-in-out;
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 1; }
+        }
+
+        .welcome-title {
+            font-size: 26px;
+            font-weight: 350;
+            color: #c28b8b;
+            letter-spacing: -0.5px;
+            margin-bottom: 16px;
+        }
+
+        .welcome-sub {
+            font-size: 17px;
+            color: #d6a0a0;
+            margin-bottom: 40px;
+            font-weight: 300;
+            line-height: 1.5;
+            padding: 0 12px;
+        }
+
+        .permission-btn {
+            background: #ffe4e6;
+            border: none;
+            border-radius: 100px;
+            padding: 18px 32px;
+            font-size: 18px;
+            font-weight: 400;
+            color: #b27c7c;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid #ffd0d4;
+            letter-spacing: 0.5px;
+        }
+
+        .permission-btn:hover {
+            background: #ffd9dd;
+            color: #9e6b6b;
+        }
+
+        .permission-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* ОСНОВНОЙ ЭКРАН — НЕЖНЫЙ РОЗОВЫЙ */
+        .main-screen {
+            background: #fff8f9;
+            border-radius: 32px;
+            padding: 40px 24px;
+            box-shadow: 0 8px 24px rgba(255, 188, 193, 0.1);
+            border: 1px solid #ffeaec;
+            transition: opacity 0.5s ease;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* ХЕДЕР — розовые акценты */
+        .header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .header-dot {
+            width: 6px;
+            height: 6px;
+            background: #fcc6ca;
+            border-radius: 50%;
+            margin: 0 10px;
+        }
+
+        /* КОНТЕНТ */
+        .content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 380px;
+        }
+
+        /* СЕРДЦЕ — нежно-розовое */
+        .heart-wrapper {
+            margin-bottom: 28px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .heart-emoji {
+            font-size: 80px;
+            line-height: 1;
+            filter: drop-shadow(0 4px 12px rgba(255, 150, 150, 0.15));
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: inline-block;
+        }
+
+        .heart-emoji:active {
+            transform: scale(0.9);
+        }
+
+        /* АНИМАЦИЯ ВСТРЯХИВАНИЯ */
+        .shake-animation {
+            animation: heartbeat 0.4s ease;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            25% { transform: scale(1.2); }
+            50% { transform: scale(0.95); }
+            75% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* КАРТОЧКА КОНТЕНТА */
+        .memory-card {
+            width: 100%;
+            background: #fff6f7;
+            border-radius: 28px;
+            padding: 24px 20px;
+            border: 1px solid #ffe4e7;
+            box-shadow: 0 6px 16px rgba(255, 188, 193, 0.08);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 260px;
+            transition: all 0.25s ease;
+            margin-top: 8px;
+        }
+
+        /* КОНТЕЙНЕР ДЛЯ КОНТЕНТА */
+        #compliment-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        /* СТИЛЬ ДЛЯ ТЕКСТОВОГО КОМПЛИМЕНТА */
+        .compliment-text {
+            font-size: 21px;
+            color: #b38888;
+            line-height: 1.5;
+            text-align: center;
+            font-weight: 340;
+            letter-spacing: -0.2px;
+            padding: 12px 4px;
+        }
+
+        /* СТИЛЬ ДЛЯ ИЗОБРАЖЕНИЯ */
+        .memory-image {
+            max-width: 100%;
+            max-height: 240px;
+            border-radius: 20px;
+            object-fit: contain;
+            box-shadow: 0 6px 16px rgba(190, 130, 130, 0.08);
+            border: 1px solid #ffeaec;
+        }
+
+        /* СТИЛЬ ДЛЯ ПОДПИСИ ПОД КАРТИНКОЙ */
+        .image-caption {
+            font-size: 17px;
+            color: #c29a9a;
+            text-align: center;
+            font-weight: 340;
+            line-height: 1.4;
+            padding: 8px 12px;
+            background: rgba(255, 240, 242, 0.5);
+            border-radius: 40px;
+            width: fit-content;
+            max-width: 90%;
+            margin: 4px auto 0;
+            font-style: italic;
+            letter-spacing: -0.2px;
+            border: 1px solid #ffe0e3;
+            backdrop-filter: blur(4px);
+        }
+
+        /* ПОДСКАЗКА */
+        .hint {
+            margin-top: 36px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            color: #dbb0b0;
+            font-size: 15px;
+            font-weight: 300;
+        }
+
+        .hint-icon {
+            font-size: 20px;
+            opacity: 0.7;
+        }
+
+        /* УВЕДОМЛЕНИЕ */
+        .notification {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 235, 237, 0.85);
+            backdrop-filter: blur(8px);
+            padding: 12px 28px;
+            border-radius: 50px;
+            color: #c28b8b;
+            font-size: 16px;
+            border: 1px solid rgba(255, 200, 200, 0.5);
+            letter-spacing: 0.3px;
+            transition: opacity 0.25s ease;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(255, 188, 193, 0.1);
+        }
+
+        .footer-note {
+            margin-top: 24px;
+            text-align: center;
+            color: #e2b7b7;
+            font-size: 13px;
+            font-weight: 300;
+        }
+
+        /* Адаптация под iPhone */
+        @supports (padding: max(0px)) {
+            body {
+                padding-top: max(20px, env(safe-area-inset-top));
+                padding-bottom: max(20px, env(safe-area-inset-bottom));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- ЭКРАН ПРИВЕТСТВИЯ -->
+        <div id="welcome-screen" class="welcome-screen">
+            <div class="welcome-emoji">💕</div>
+            <div class="welcome-title">валентинка тебе</div>
+            <div class="welcome-sub">тряси телефон<br>будет прикол</div>
+            <button id="request-permission-btn" class="permission-btn">жми на меня 	&#62;///&#60; </button>
+        </div>
+
+        <!-- ОСНОВНОЙ ЭКРАН -->
+        <div id="main-screen" class="main-screen hidden">
+            <div class="header">
+                <span class="header-dot"></span>
+                <span style="color: #dbaaaa; font-size: 14px; font-weight: 300; letter-spacing: 2px;">🌸</span>
+                <span class="header-dot"></span>
+            </div>
+
+            <div class="content">
+                <div class="heart-wrapper">
+                    <div id="heart" class="heart-emoji">🩷</div>
+                </div>
+                
+                <!-- Карточка с контентом -->
+                <div id="memory-card" class="memory-card">
+                    <div id="compliment-container"></div>
+                </div>
+
+                <div class="hint">
+                    <span class="hint-icon">👆</span>
+                    <span>тряхни ещё</span>
+                    <span class="hint-icon">🩷</span>
+                </div>
+            </div>
+            
+            <div class="footer-note">
+                · для тебя ·
+            </div>
+        </div>
+    </div>
+
+    <!-- УВЕДОМЛЕНИЕ -->
+    <div id="shake-notification" class="notification hidden">✧ встряхнул ✧</div>
+
+    <script>
+        (function() {
+            "use strict";
+
+            // ============================
+            // КОНТЕНТ — МЕМЫ С ПОДПИСЯМИ
+            // ============================
+            const memories = [
+            {
+                    type: 'image',
+                    src: './images/swag1.png',
+                    alt: 'кот с сердечком',
+                    text: ''
+                },
+                "знала что люблю тебя?",
+                "ну дурак и че?",
+                "ты кстати красивая да",
+                
+                {
+                    type: 'image',
+                    src: './images/1.png',
+                    alt: 'смешная собака',
+                    text: 'ну просто смешной кот чтоб поржекать'
+                },
+                
+                // Мемы с подписями (text появится под картинкой)
+               
+                
+                "и глазки у тебя красивые)",
+                {
+                    type: 'image',
+                    src: './images/85.png',
+                    alt: 'смешная собака',
+                    text: 'эт я когда смотрю на тебя да'
+                },
+                {
+                    type: 'image',
+                    src: './images/49.png',
+                    alt: 'смешная собака',
+                    text: 'ну я да)'
+                },
+                {
+                    type: 'image',
+                    src: './images/34.png',
+                    alt: 'смешная собака',
+                    text: 'ну мы кароч)'
+                },
+
+   
+                "ну люблю тебя жеееесть",
+                "сама дурак)))",
+
+                {
+                    type: 'image',
+                    src: './images/64.png',
+                    alt: 'смешная собака',
+                    text: 'ну мы в лабе)'
+                },
+                "ну жопа тоже красивая)))",
+                ")))))))",
+                'а еще ты прекрасно пахнешь',
+
+                'а еще ты секси',
+                'всегда.',
+        
+                {
+                    type: 'image',
+                    src: './images/7.png',
+                    alt: 'панда',
+                    text: 'ну это ты работаешб кароч...'
+                },
+                
+                "рядышком с тобой кайфово)",
+                
+                "губки тоже красивые у тебя)",
+                {
+                    type: 'image',
+                    src: './images/dayn.png',
+                    alt: 'панда',
+                    text: 'ну я не смог удержаться)))))))'
+                },
+                'ну все это конец',
+                'ну конец я же сказал',
+                'да все там ниче не будет',
+                'ну не трясииииииии',
+                'хватит емае',
+                'все конец',
+                'все конец',
+                {
+                    type: 'image',
+                    src: './images/dayn.png',
+                    alt: 'панда',
+                    text: 'ну бля держи рыбу дауна'
+                },
+
+              'да все нет тут ничего',
+              'не придумал',
+
+              'ну кстати да люблю тебя оч сильно',
+              
+              'ну хочешь спою?',
+              'тваиии глазаааааа', 
+              'короче все',
+              'короче все',
+              'короче все',
+              'короче все',
+              'короче все',
+              'короче все',
+              'короче все',
+              'короче все',
+              'короче все',
+              'короче все',
+              'короче все',
+              'короче все',
+              'да с начала все щас пойдет'
+                // "the art of being funny",
+                // "надо бахнуть бальзама)",
+             
+                
+             
+            ];
+
+            // ============================
+            // ОСНОВНОЙ КЛАСС
+            // ============================
+            class ValentineShake {
+                constructor() {
+                    this.currentIndex = -1;
+                    
+                    // Настройки встряхивания
+                    this.isPermissionGranted = false;
+                    this.shakeThreshold = 42;
+                    this.lastShakeTime = 0;
+                    this.shakeDelay = 900;
+                    this.lastX = null;
+                    this.lastY = null;
+                    this.lastZ = null;
+                    
+                    // DOM-элементы
+                    this.welcomeScreen = document.getElementById('welcome-screen');
+                    this.mainScreen = document.getElementById('main-screen');
+                    this.permissionBtn = document.getElementById('request-permission-btn');
+                    this.heartElement = document.getElementById('heart');
+                    this.complimentContainer = document.getElementById('compliment-container');
+                    this.memoryCard = document.getElementById('memory-card');
+                    this.shakeNotification = document.getElementById('shake-notification');
+                    
+                    this.init();
+                }
+
+                init() {
+                    if (this.permissionBtn) {
+                        this.permissionBtn.addEventListener('click', () => this.requestPermission());
+                    }
+
+                    if (this.heartElement) {
+                        this.heartElement.addEventListener('click', () => {
+                            this.handleShake();
+                        });
+                    }
+                }
+
+                // ============================
+                // МИКРО-ЗВУК ДЛЯ IPHONE
+                // ============================
+                playHapticClick() {
+                    try {
+                        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+                        
+                        if (isIOS) {
+                            const AudioContext = window.AudioContext || window.webkitAudioContext;
+                            const audioCtx = new AudioContext();
+                            
+                            if (audioCtx.state === 'suspended') {
+                                audioCtx.resume();
+                            }
+                            
+                            const oscillator = audioCtx.createOscillator();
+                            const gainNode = audioCtx.createGain();
+                            
+                            oscillator.connect(gainNode);
+                            gainNode.connect(audioCtx.destination);
+                            
+                            oscillator.frequency.value = 75;  // чуть ниже
+                            gainNode.gain.value = 0.02;       // очень тихо
+                            
+                            oscillator.start();
+                            oscillator.stop(audioCtx.currentTime + 0.015);
+                            
+                            setTimeout(() => {
+                                oscillator.disconnect();
+                                gainNode.disconnect();
+                            }, 50);
+                        }
+                    } catch (e) {
+                        // тихо игнорируем
+                    }
+                }
+
+                async requestPermission() {
+                    try {
+                        if (typeof DeviceMotionEvent !== 'undefined' && 
+                            typeof DeviceMotionEvent.requestPermission === 'function') {
+                            const state = await DeviceMotionEvent.requestPermission();
+                            
+                            if (state === 'granted') {
+                                this.isPermissionGranted = true;
+                                this.startValentine();
+                            } else {
+                                alert('разреши доступ к датчикам, чтобы трясти телефон');
+                            }
+                        } else {
+                            this.isPermissionGranted = true;
+                            this.startValentine();
+                        }
+                    } catch (error) {
+                        console.error('ошибка доступа:', error);
+                        alert('что-то пошло не так, но ты можешь просто кликать на сердце');
+                        this.isPermissionGranted = true;
+                        this.startValentine();
+                    }
+                }
+
+                startValentine() {
+                    this.welcomeScreen.classList.add('hidden');
+                    this.mainScreen.classList.remove('hidden');
+                    
+                    this.startShakeDetection();
+                    this.showNextContent();
+                    this.vibrate(20);
+                }
+
+                vibrate(duration = 15) {
+                    // Вибрация только для Android
+                    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+                    if (navigator.vibrate && !isIOS) {
+                        navigator.vibrate(duration);
+                    }
+                }
+
+                startShakeDetection() {
+                    window.addEventListener('devicemotion', (event) => {
+                        if (!this.isPermissionGranted) return;
+                        
+                        const acc = event.accelerationIncludingGravity;
+                        if (!acc) return;
+                        
+                        const now = Date.now();
+                        
+                        if (this.lastX === null) {
+                            this.lastX = acc.x;
+                            this.lastY = acc.y;
+                            this.lastZ = acc.z;
+                            return;
+                        }
+                        
+                        const deltaX = Math.abs(acc.x - this.lastX);
+                        const deltaY = Math.abs(acc.y - this.lastY);
+                        const deltaZ = Math.abs(acc.z - this.lastZ);
+                        const totalDelta = deltaX + deltaY + deltaZ;
+                        
+                        if (totalDelta > this.shakeThreshold) {
+                            if (now - this.lastShakeTime > this.shakeDelay) {
+                                this.handleShake();
+                                this.lastShakeTime = now;
+                            }
+                        }
+                        
+                        this.lastX = acc.x;
+                        this.lastY = acc.y;
+                        this.lastZ = acc.z;
+                    });
+                }
+
+                handleShake() {
+                    // Тактильный отклик
+                    this.vibrate(12);
+                    this.playHapticClick();
+                    
+                    // Анимация сердца
+                    this.heartElement.classList.add('shake-animation');
+                    setTimeout(() => {
+                        this.heartElement.classList.remove('shake-animation');
+                    }, 400);
+                    
+                    this.showNotification();
+                    this.showNextContent();
+                }
+
+                // ============================
+                // ПОКАЗ КОНТЕНТА (С ПОДПИСЯМИ)
+                // ============================
+                showNextContent() {
+                    this.currentIndex = (this.currentIndex + 1) % memories.length;
+                    
+                    this.complimentContainer.innerHTML = '';
+                    
+                    const item = memories[this.currentIndex];
+                    
+                    if (typeof item === 'string') {
+                        // Текстовый комплимент
+                        const textEl = document.createElement('div');
+                        textEl.className = 'compliment-text';
+                        textEl.textContent = item;
+                        this.complimentContainer.appendChild(textEl);
+                    } else if (item && item.type === 'image') {
+                        // Картинка
+                        const img = document.createElement('img');
+                        img.className = 'memory-image';
+                        img.src = item.src;
+                        img.alt = item.alt || 'мем';
+                        img.loading = 'eager';
+                        this.complimentContainer.appendChild(img);
+                        
+                        // Если есть подпись (text) — добавляем под картинкой
+                        if (item.text) {
+                            const captionEl = document.createElement('div');
+                            captionEl.className = 'image-caption';
+                            captionEl.textContent = item.text;
+                            this.complimentContainer.appendChild(captionEl);
+                        }
+                    }
+                    
+                    this.animateCard();
+                }
+
+                animateCard() {
+                    if (this.memoryCard) {
+                        this.memoryCard.style.opacity = '0.7';
+                        this.memoryCard.style.transform = 'scale(0.98)';
+                        
+                        setTimeout(() => {
+                            this.memoryCard.style.opacity = '1';
+                            this.memoryCard.style.transform = 'scale(1)';
+                        }, 60);
+                    }
+                }
+
+                showNotification() {
+                    if (this.shakeNotification) {
+                        this.shakeNotification.classList.remove('hidden');
+                        
+                        clearTimeout(this.notificationTimeout);
+                        this.notificationTimeout = setTimeout(() => {
+                            this.shakeNotification.classList.add('hidden');
+                        }, 700);
+                    }
+                }
+            }
+
+            // ============================
+            // ЗАПУСК
+            // ============================
+            document.addEventListener('DOMContentLoaded', () => {
+                window.app = new ValentineShake();
+            });
+
+            window.addEventListener('devicemotion', () => {}, false);
+        })();
+    </script>
+</body>
+</html>
